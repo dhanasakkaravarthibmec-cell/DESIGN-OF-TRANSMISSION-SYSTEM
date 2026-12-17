@@ -1,0 +1,6 @@
+{
+  "name": "Design of Transmission Systems Virtual Lab",
+  "description": "Interactive undergraduate mechanical engineering virtual laboratory for designing and simulating belt drives, spur and helical gears, bevel and worm gears, multi-speed gearboxes, and friction clutches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
