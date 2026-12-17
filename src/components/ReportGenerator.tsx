@@ -140,7 +140,9 @@ export const ReportGenerator: React.FC<Props> = ({
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
               {spec.code}: {spec.title}
             </h2>
-            <p className="text-xs text-slate-600 mt-1">{student.course}</p>
+            <p className="text-xs text-slate-600 mt-1">
+              {student.course} · <span className="font-mono">{spec.psgReference}</span>
+            </p>
           </div>
           <div className="text-xs font-mono tabular-nums text-slate-700 space-y-0.5 sm:text-right">
             <p>Student: <strong className="text-slate-900">{student.name}</strong></p>

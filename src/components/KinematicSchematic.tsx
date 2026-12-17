@@ -207,7 +207,7 @@ export const KinematicSchematic: React.FC<Props> = ({
           <line x1={216} y1={100} x2={216} y2={35} stroke="#0f2942" strokeWidth="2.5" />
           <polygon points="216,28 211,38 221,38" fill="#0f2942" />
           <text x={225} y={42} fontSize="11" fontWeight="600" fontFamily="IBM Plex Mono, monospace" fill="#0f2942">
-            Ft = {output.metrics[1]?.value} N
+            Ft = {output.metrics.find((m) => m.key === 'Ft')?.value ?? output.derivedRow.tangentialForceN} N
           </text>
           {/* Radial vector Fr */}
           <line x1={216} y1={100} x2={155} y2={100} stroke="#0d9488" strokeWidth="2.5" />
@@ -217,7 +217,7 @@ export const KinematicSchematic: React.FC<Props> = ({
           </text>
           {/* Center distance annotation */}
           <text x={240} y={176} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#475569">
-            Center Distance a = {output.derivedRow.centerDistMm} mm · Axial Thrust Fa = {output.metrics[2]?.value} N
+            Center Distance a = {output.derivedRow.centerDistMm} mm · Axial Thrust Fa = {output.metrics.find((m) => m.key === 'Fa')?.value ?? 0} N
           </text>
         </svg>
       </div>
@@ -233,7 +233,7 @@ export const KinematicSchematic: React.FC<Props> = ({
             {isBevel ? '90° Bevel Pitch Cone Geometry' : 'Worm Thread Inclined-Plane Self-Locking Triangle'}
           </h4>
           <span className="text-xs font-mono tabular-nums text-slate-600">
-            {isBevel ? `δ₁ = ${output.derivedRow.pitchOrLeadDeg}°` : `λ = ${output.derivedRow.pitchOrLeadDeg}° · η = ${output.derivedRow.efficiencyPct}%`}
+            {isBevel ? `δ₁ = ${output.derivedRow.pitchOrLeadDeg}°` : `γ = ${output.derivedRow.pitchOrLeadDeg}° · η = ${output.derivedRow.efficiencyPct}%`}
           </span>
         </div>
         <svg viewBox="0 0 560 195" className="w-full h-44 bg-slate-50 rounded-lg border border-slate-100">
@@ -248,7 +248,7 @@ export const KinematicSchematic: React.FC<Props> = ({
                 δ₁ = {output.derivedRow.pitchOrLeadDeg}°
               </text>
               <text x={245} y={76} fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#0f766e">
-                A₀ = {output.derivedRow.centerOrConeMm} mm
+                R = {output.derivedRow.centerOrConeMm} mm
               </text>
             </g>
           ) : (
@@ -256,7 +256,7 @@ export const KinematicSchematic: React.FC<Props> = ({
               {/* Inclined plane representing worm lead angle */}
               <polygon points="110,155 430,155 430,72" fill="#e2e8f0" stroke="#0f2942" strokeWidth="2" />
               <text x={190} y={145} fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#0f2942">
-                Lead Angle λ = {output.derivedRow.pitchOrLeadDeg}°
+                Lead Angle γ = {output.derivedRow.pitchOrLeadDeg}°
               </text>
               <text x={445} y={120} fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#0f766e">
                 z₁ = {params.wormStarts}
@@ -279,7 +279,7 @@ export const KinematicSchematic: React.FC<Props> = ({
           Annular Lining Contact Pressure Profile ({params.theory === 'uniform-wear' ? 'Uniform Wear p·r = C' : 'Uniform Pressure p = C'})
         </h4>
         <span className="text-xs font-mono tabular-nums text-slate-600">
-          R_i = {params.innerRadius} mm · R_o = {params.outerRadius} mm · R_m = {output.metrics[0]?.value} mm
+          R_i = {params.innerRadius} mm · R_o = {params.outerRadius} mm · R_m = {output.metrics.find((m) => m.key === 'Rm')?.value ?? output.metrics[0]?.value} mm
         </span>
       </div>
       <svg viewBox="0 0 560 195" className="w-full h-44 bg-slate-50 rounded-lg border border-slate-100">
@@ -300,7 +300,7 @@ export const KinematicSchematic: React.FC<Props> = ({
           R_o ({params.outerRadius} mm)
         </text>
         <text x={290} y={40} textAnchor="middle" fontSize="11" fontWeight="600" fill="#0f2942">
-          p_max = {output.metrics[4]?.value} MPa · Reserve Factor k_s = {output.metrics[5]?.value}
+          p_max = {output.metrics.find((m) => m.key === 'pMax')?.value ?? output.metrics[4]?.value} MPa · Design Margin = {output.metrics.find((m) => m.key === 'ks')?.value ?? output.metrics[5]?.value}
         </text>
       </svg>
     </div>

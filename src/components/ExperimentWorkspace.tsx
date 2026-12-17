@@ -113,6 +113,8 @@ export const ExperimentWorkspace: React.FC<Props> = ({
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span className="font-mono font-semibold text-teal-700">{spec.code}</span>
             <span aria-hidden="true">·</span>
+            <span className="font-mono text-slate-700">{spec.psgReference}</span>
+            <span aria-hidden="true">·</span>
             <span>{spec.category}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">{record.observations.length} trials logged</span>
@@ -252,6 +254,46 @@ export const ExperimentWorkspace: React.FC<Props> = ({
                     {f.expression}
                   </p>
                   <p className="text-xs text-slate-600 leading-relaxed">{f.interpretation}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* PSG Design Data Book Standard Lookup Tables */}
+          <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-semibold text-slate-900">
+                PSG Design Data Book Standard Reference Tables
+              </h3>
+              <span className="text-xs font-mono text-teal-700 font-medium">{spec.psgReference}</span>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {spec.psgTables.map((tbl, idx) => (
+                <div key={idx} className="rounded-lg border border-slate-200 overflow-hidden">
+                  <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-slate-900">{tbl.title}</span>
+                    <span className="text-[11px] font-mono text-slate-500">{tbl.psgPage}</span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 bg-white text-slate-600">
+                          {tbl.headers.map((h, hi) => (
+                            <th key={hi} className="py-2 px-3 font-medium whitespace-nowrap">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-mono tabular-nums text-[11px] text-slate-800">
+                        {tbl.rows.map((row, ri) => (
+                          <tr key={ri}>
+                            {row.map((cell, ci) => (
+                              <td key={ci} className="py-2 px-3">{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               ))}
             </div>
@@ -399,6 +441,9 @@ export const ExperimentWorkspace: React.FC<Props> = ({
                             const patch: Record<string, number | string> = { [ctrl.key]: nextVal };
                             if (spec.id === 'gear-box' && ctrl.key === 'speedsCount') {
                               patch.activeStep = Math.min(Number(record.params.activeStep ?? 1), Number(nextVal));
+                            }
+                            if (spec.id === 'friction-clutch' && ctrl.key === 'liningMaterial') {
+                              patch.mu = nextVal === 'sintered' ? 0.10 : nextVal === 'woven' ? 0.38 : 0.30;
                             }
                             onUpdateParams(patch);
                           }}

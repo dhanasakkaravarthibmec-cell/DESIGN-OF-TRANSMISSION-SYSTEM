@@ -504,7 +504,10 @@ export const LearningResourcesView: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-          <h2 className="text-base font-semibold text-slate-900">Key Governing Formulas</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-semibold text-slate-900">Key Governing Formulas</h2>
+            <span className="text-xs font-mono text-teal-700">{spec.psgReference}</span>
+          </div>
           {spec.formulas.map((f, idx) => (
             <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 space-y-1">
               <p className="text-xs font-semibold text-slate-900">{f.name}</p>
@@ -540,6 +543,46 @@ export const LearningResourcesView: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* PSG Design Data Book Lookup Tables */}
+      <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-semibold text-slate-900">
+            PSG Design Data Book Reference Tables ({spec.shortTitle})
+          </h2>
+          <span className="text-xs font-mono text-teal-700">{spec.psgReference}</span>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {spec.psgTables.map((tbl, idx) => (
+            <div key={idx} className="rounded-lg border border-slate-200 overflow-hidden">
+              <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-900">{tbl.title}</span>
+                <span className="text-[11px] font-mono text-slate-500">{tbl.psgPage}</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-white text-slate-600">
+                      {tbl.headers.map((h, hi) => (
+                        <th key={hi} className="py-2 px-3 font-medium whitespace-nowrap">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono tabular-nums text-[11px] text-slate-800">
+                    {tbl.rows.map((row, ri) => (
+                      <tr key={ri}>
+                        {row.map((cell, ci) => (
+                          <td key={ci} className="py-2 px-3">{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
@@ -570,7 +613,7 @@ export const AboutLabView: React.FC = () => {
           Mathematical Modeling & Transparency Statement
         </h3>
         <p>
-          All numerical calculations run in real time using closed-form classical machine design equations (Euler capstan belt equation, Lewis beam strength, Buckingham wear strength, Tredgold bevel approximation, worm inclined-plane friction, geometric spindle speed progression, and axial friction disc integrals) in consistent SI units.
+          All numerical calculations follow the <strong>PSG College of Technology Design Data Book</strong> nomenclature, standard R20/R40 preferred series, material stress limits ([σ_c], [σ_b], [p]), and closed-form classical machine design equations (Euler capstan belt equation, PSG contact/bending gear criteria, Lewis/Buckingham checks, Tredgold bevel approximation, worm thermal balance, geometric spindle progression, and axial friction disc integrals) in consistent SI units.
         </p>
         <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3.5">
           <strong>Simulation Scope Notice:</strong> This browser laboratory uses analytical lumped-parameter engineering equations and procedural 3D kinematic visualization rather than full 3D finite-element stress solvers (FEA), computational fluid dynamics (CFD) oil-splash modeling, or physical dynamometer hardware. Lab reports are formatted client-side for PDF export via your browser’s Print / Save as PDF dialog.

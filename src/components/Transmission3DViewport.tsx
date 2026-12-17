@@ -697,7 +697,7 @@ export const Transmission3DViewport: React.FC<Props> = ({
       gearMesh.castShadow = true;
       gearMesh.userData = {
         partName: isHelical ? `Helical Gear (z₂=${z2})` : `Spur Gear (z₂=${z2})`,
-        partDetail: `Beam FS = ${output.derivedRow.fsBeam} | Wear FS = ${output.derivedRow.fsWear}`,
+        partDetail: `Contact FS = ${output.derivedRow.fsContact} | Bending FS = ${output.derivedRow.fsBending}`,
       };
       const gearGrp = new THREE.Group();
       gearGrp.position.set(x2, yAxis, 0);
@@ -792,7 +792,7 @@ export const Transmission3DViewport: React.FC<Props> = ({
         wormShaft.rotation.z = Math.PI / 2;
         wormShaft.userData = {
           partName: `Hardened Steel Worm (z₁=${params.wormStarts})`,
-          partDetail: `Lead angle λ = ${output.derivedRow.pitchOrLeadDeg}° | ${output.derivedRow.statusFlag}`,
+          partDetail: `Lead angle γ = ${output.derivedRow.pitchOrLeadDeg}° | ${output.derivedRow.statusFlag}`,
         };
         wormGrp.add(wormShaft);
 
@@ -954,7 +954,10 @@ export const Transmission3DViewport: React.FC<Props> = ({
       const outShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 2.3, 14), matSteel);
       outShaft.rotation.x = Math.PI / 2;
       outShaft.position.z = 0.65;
-      outShaft.userData = { partName: 'Splined Driven Output Shaft', partDetail: `Output speed ${output.metrics[6]?.value} rpm` };
+      outShaft.userData = {
+        partName: 'Splined Driven Output Shaft',
+        partDetail: `Output speed ${output.metrics.find((m) => m.key === 'Nout')?.value ?? output.metrics[7]?.value} rpm`,
+      };
       drivenGrp.add(outShaft);
 
       const discCount = isMulti ? 3 : 1;

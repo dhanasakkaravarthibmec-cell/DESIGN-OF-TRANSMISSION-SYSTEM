@@ -144,9 +144,17 @@ export interface GraphSpec {
   }[];
 }
 
+export interface PsgReferenceTable {
+  title: string;
+  psgPage: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface ExperimentSpec {
   id: ExperimentId;
   code: string;
+  psgReference: string;
   title: string;
   shortTitle: string;
   category: string;
@@ -160,6 +168,7 @@ export interface ExperimentSpec {
   theoryOverview: string;
   variables: TheoryVariable[];
   formulas: TheoryFormula[];
+  psgTables: PsgReferenceTable[];
   assumptions: string[];
   limitations: string[];
   apparatus: ApparatusComponent[];
